@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VS 물류 - 도매 물류의 새로운 기준</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark-gray: #1a1a1a;
+      --mid-gray: #2a2a2a;
+      --light-gray: #888888;
+      --white: #f5f5f5;
+      --accent: #c8ff00;
+      --accent-dim: #a8d600;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200, 255, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black);
+      padding: 10px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 255, 0, 0.25);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 140px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(200, 255, 0, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1px solid rgba(200, 255, 0, 0.3);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+      animation: fadeInUp 0.8s ease-out 0.15s both;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--light-gray);
+      max-width: 600px;
+      margin-bottom: 48px;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      animation: fadeInUp 0.8s ease-out 0.45s both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(200, 255, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 40px;
+      border: 1px solid var(--mid-gray);
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(200, 255, 0, 0.05);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--light-gray);
+      font-size: 0.75rem;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--mid-gray);
+      border-top: 1px solid var(--mid-gray);
+      border-bottom: 1px solid var(--mid-gray);
+    }
+
+    .stat-item {
+      background: var(--dark);
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--light-gray);
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    /* ── Section Common ── */
+    section {
+      padding: 120px 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: var(--light-gray);
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    /* ── Features ── */
+    .features {
+      background: var(--dark);
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .features-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--dark-gray);
+      border: 1px solid var(--mid-gray);
+      border-radius: 20px;
+      padding: 48px 36px;
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(200, 255, 0, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(200, 255, 0, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--light-gray);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── How It Works ── */
+    .how-it-works {
+      background: var(--black);
+    }
+
+    .how-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .how-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mid-gray), var(--mid-gray), transparent);
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--dark-gray);
+      border: 2px solid var(--mid-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .step:hover .step-number {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(200, 255, 0, 0.15);
+    }
+
+    .step h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--light-gray);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ── Categories ── */
+    .categories {
+      background: var(--dark);
+    }
+
+    .categories-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .categories-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: var(--black);
+      border: 1px solid var(--mid-gray);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .category-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .category-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      font-size: 0.85rem;
+      color: var(--light-gray);
+    }
+
+    /* ── Testimonials ── */
+    .testimonials {
+      background: var(--black);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .testimonials-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--dark-gray);
+      border: 1px solid var(--mid-gray);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 24px;
+      color: rgba(245, 245, 245, 0.9);
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--mid-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .author-info span {
+      font-size: 0.8rem;
+      color: var(--light-gray);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(200, 255, 0, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta .section-title {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    .cta .section-desc {
+      margin: 0 auto 48px;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 16px 24px;
+      border-radius: 50px;
+      border: 1px solid var(--mid-gray);
+      background: var(--black);
+      color: var(--white);
+      font-size: 1rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .cta-form input::placeholder {
+      color: var(--light-gray);
+    }
+
+    .cta-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .cta-form button {
+      background: var(--accent);
+      color: var(--black);
+      padding: 16px 36px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: transform 0.3s, box-shadow 0.3s;
+      white-space: nowrap;
+    }
+
+    .cta-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 255, 0, 0.25);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--mid-gray);
+      padding: 60px 60px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--light-gray);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--mid-gray);
+      font-size: 0.8rem;
+      color: var(--light-gray);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Mobile Menu ── */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      margin: 6px 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .features-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px;
+      }
+
+      .steps::before {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links, .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      .hero {
+        padding: 120px 24px 60px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .btn-primary, .btn-secondary {
+        text-align: center;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .cta-form {
+        flex-direction: column;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo"><span>VS</span> 물류</div>
+    <ul class="nav-links">
+      <li><a href="#features">서비스</a></li>
+      <li><a href="#how">이용방법</a></li>
+      <li><a href="#categories">카테고리</a></li>
+      <li><a href="#reviews">후기</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">입점 문의</button>
+    <button class="menu-toggle" onclick="this.classList.toggle('active')" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">🚀 2026 신규 파트너 모집 중</div>
+    <h1>도매 유통의<br><span class="highlight">새로운 기준</span></h1>
+    <p>VS 물류는 검증된 공급처와 셀러를 연결하는 B2B 도매 플랫폼입니다.<br>최저가 소싱부터 원스톱 물류까지, 사업 성장에만 집중하세요.</p>
+    <div class="hero-buttons">
+      <a href="#cta" class="btn-primary">무료로 시작하기</a>
+      <a href="#features" class="btn-secondary">서비스 알아보기</a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="line"></div>
+      SCROLL
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="15000">0</div>
+      <div class="stat-label">등록 상품 수</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="3200">0</div>
+      <div class="stat-label">활성 셀러</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="98">0</div>
+      <div class="stat-label">출고 정확도 (%)</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="24">0</div>
+      <div class="stat-label">배송 소요 (시간)</div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="features-header reveal">
+      <div class="section-tag">Services</div>
+      <h2 class="section-title">왜 VS 물류인가?</h2>
+      <p class="section-desc">단순 도매를 넘어, 사업의 모든 단계를 함께합니다</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">📦</div>
+        <h3>최저가 도매 소싱</h3>
+        <p>산지 직거래 및 해외 공장 직소싱으로 업계 최저가를 보장합니다. 중간 마진 없는 투명한 가격 구조.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🚛</div>
+        <h3>원스톱 풀필먼트</h3>
+        <p>입고, 보관, 포장, 출고까지 전 과정을 대행합니다. 전국 4개 물류센터에서 당일·익일 배송.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3>실시간 재고 관리</h3>
+        <p>대시보드에서 재고 현황을 실시간으로 확인하고, 자동 발주 알림으로 품절 리스크를 사전 차단.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔒</div>
+        <h3>검증된 공급처</h3>
+        <p>엄격한 3단계 검증 시스템을 통과한 공급처만 입점. 품질 보증과 정품 인증을 제공합니다.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">💰</div>
+        <h3>유연한 결제 시스템</h3>
+        <p>후불 결제, 정산 주기 선택, 대량 구매 할인 등 사업자 친화적인 결제 옵션을 제공합니다.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🤝</div>
+        <h3>전담 매니저 배정</h3>
+        <p>1:1 전담 매니저가 소싱 추천부터 CS 대응까지 지원합니다. 24시간 카카오톡 상담 가능.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how">
+    <div class="how-header reveal">
+      <div class="section-tag">Process</div>
+      <h2 class="section-title">4단계로 시작하세요</h2>
+      <p class="section-desc">복잡한 절차 없이, 빠르게 도매 사업을 시작할 수 있습니다</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">01</div>
+        <h3>회원가입</h3>
+        <p>사업자등록증만 있으면 3분 만에 가입 완료</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">02</div>
+        <h3>상품 탐색</h3>
+        <p>카테고리별 최저가 상품을 비교하고 선택</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">03</div>
+        <h3>주문 & 결제</h3>
+        <p>원하는 수량과 결제 방식으로 간편 주문</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">04</div>
+        <h3>배송 완료</h3>
+        <p>전국 당일·익일 배송으로 빠르게 수령</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categories">
+    <div class="categories-header reveal">
+      <div class="section-tag">Categories</div>
+      <h2 class="section-title">다양한 카테고리</h2>
+      <p class="section-desc">생활용품부터 전자기기까지, 필요한 모든 도매 상품</p>
+    </div>
+    <div class="category-grid">
+      <div class="category-card reveal">
+        <div class="category-icon">👕</div>
+        <h3>패션 · 의류</h3>
+        <p>2,400+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">📱</div>
+        <h3>전자기기</h3>
+        <p>1,800+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">🏠</div>
+        <h3>생활 · 주방</h3>
+        <p>3,200+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">✨</div>
+        <h3>뷰티 · 화장품</h3>
+        <p>2,100+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">🍎</div>
+        <h3>식품 · 음료</h3>
+        <p>1,500+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">🧸</div>
+        <h3>유아 · 완구</h3>
+        <p>900+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">🏋️</div>
+        <h3>스포츠 · 레저</h3>
+        <p>1,200+ 상품</p>
+      </div>
+      <div class="category-card reveal">
+        <div class="category-icon">🐾</div>
+        <h3>반려동물</h3>
+        <p>800+ 상품</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="reviews">
+    <div class="testimonials-header reveal">
+      <div class="section-tag">Reviews</div>
+      <h2 class="section-title">파트너 후기</h2>
+      <p class="section-desc">VS 물류와 함께 성장한 셀러들의 이야기</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"소싱부터 배송까지 원스톱으로 해결되니까 매출에만 집중할 수 있게 됐습니다. 월 매출이 3배 이상 성장했어요."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">김</div>
+          <div class="author-info">
+            <strong>김태현</strong>
+            <span>스마트스토어 운영 3년차</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"타 플랫폼 대비 평균 15% 저렴한 소싱가가 가장 큰 장점입니다. 전담 매니저 응대도 빠르고 친절해요."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">박</div>
+          <div class="author-info">
+            <strong>박서연</strong>
+            <span>쿠팡 로켓그로스 셀러</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"재고 관리 시스템 덕분에 품절 사고가 거의 사라졌습니다. 실시간 대시보드가 정말 편리합니다."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">이</div>
+          <div class="author-info">
+            <strong>이준호</strong>
+            <span>오픈마켓 멀티셀러</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="section-tag reveal">Get Started</div>
+    <h2 class="section-title reveal">지금 바로 시작하세요</h2>
+    <p class="section-desc reveal">입점 문의를 남겨주시면 전담 매니저가 24시간 내 연락드립니다</p>
+    <form class="cta-form reveal" onsubmit="event.preventDefault(); alert('문의가 접수되었습니다. 감사합니다!');">
+      <input type="tel" placeholder="연락처를 입력하세요" required>
+      <button type="submit">문의하기</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><span>VS</span> 물류</div>
+        <p style="margin-top:16px;">검증된 공급처와 셀러를 연결하는<br>B2B 도매 유통 플랫폼</p>
+      </div>
+      <div class="footer-col">
+        <h4>서비스</h4>
+        <ul>
+          <li><a href="#">도매 소싱</a></li>
+          <li><a href="#">풀필먼트</a></li>
+          <li><a href="#">재고 관리</a></li>
+          <li><a href="#">정산 시스템</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>고객지원</h4>
+        <ul>
+          <li><a href="#">자주 묻는 질문</a></li>
+          <li><a href="#">입점 안내</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>연락처</h4>
+        <ul>
+          <li><a href="#">Tel. 02-1234-5678</a></li>
+          <li><a href="#">info@vslogistics.co.kr</a></li>
+          <li><a href="#">카카오톡 상담</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VS 물류. All rights reserved.</span>
+      <span>사업자등록번호 000-00-00000</span>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Counter animation
+    const counters = document.querySelectorAll('.stat-number');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = +el.dataset.target;
+          const duration = 2000;
+          const start = performance.now();
+
+          const animate = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target).toLocaleString() + (target < 100 ? '' : '+');
+            if (progress < 1) requestAnimationFrame(animate);
+          };
+
+          requestAnimationFrame(animate);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(el => counterObserver.observe(el));
+  </script>
+
+</body>
+</html>
